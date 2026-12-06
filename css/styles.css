@@ -233,3 +233,7 @@ details[open] summary .ic{transform:rotate(180deg)}details p{color:var(--mut);pa
 .jump a:hover{border-color:var(--gl);transform:translateY(-2px)}.jump .ic{color:var(--goldt)}
 .sec-head .card-ic{margin-bottom:var(--s2)}.follow{display:flex;align-items:center;gap:8px}.follow .ic{color:var(--goldt)}
 section[id]{scroll-margin-top:84px}
+/* deal check offer */
+.hero-sub{margin-top:var(--s2);color:var(--mut);max-width:68ch;font-size:.98rem}.hero-sub.h-anim{animation-delay:.2s}
+body.home .hero h1{max-width:22ch}
+.dc-list{margin:var(--s2) 0 0 1.2rem;display:grid;gap:8px}.dc-price{font-family:var(--serif);font-size:clamp(2rem,3.4vw,2.8rem);color:var(--ink);line-height:1}.dc-price small{font-family:var(--sans);font-size:.9rem;color:var(--mut);margin-left:6px}
