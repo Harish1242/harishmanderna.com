@@ -427,3 +427,15 @@ section[id]{scroll-margin-top:92px}
   .hero-video{display:none}
   @view-transition{navigation:none}
 }
+
+/* fast-cash offers */
+.fc{gap:10px}
+.fc .svc-top{gap:8px;flex-wrap:wrap}
+.fc-price{font-family:var(--serif);font-weight:700;font-size:2.1rem;line-height:1.05;letter-spacing:-.03em;color:var(--navy);margin-top:4px}
+.fc-price small{display:block;font:600 .78rem var(--sans);letter-spacing:.04em;color:var(--goldt);margin-top:6px}
+.fc .fc-cta{margin-top:var(--s3);align-self:flex-start;text-align:center;justify-content:center}
+#fast-offers .cta-row{justify-content:center;margin-top:var(--s4,32px)}
+#fast-offers .note{justify-content:center;text-align:center}
+.fc-ground{display:block;max-width:860px;margin-left:auto;margin-right:auto}
+.fc-ground strong{color:var(--ink)}
+.tile-vat{display:block;font:600 .74rem var(--sans);letter-spacing:.06em;color:var(--goldt);margin-top:6px}

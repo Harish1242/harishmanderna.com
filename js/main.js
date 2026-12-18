@@ -9,7 +9,7 @@
   if (tiles && C.booking) {
     tiles.innerHTML = C.booking.map(function (b, i) {
       return '<a class="tile reveal' + (i === 1 ? ' tile-feat' : '') + '" href="' + b.url + '" target="_blank" rel="noopener">' +
-        '<span class="tile-min">' + b.minutes + ' min video call</span><span class="tile-price">' + b.price + '</span>' +
+        '<span class="tile-min">' + b.minutes + ' min video call</span><span class="tile-price">' + b.price + '<small class="tile-vat">excluding VAT</small></span>' +
         '<span class="tile-title">' + b.title + '</span><span class="tile-desc">' + b.desc + '</span>' +
         '<span class="tile-cta">Pay &amp; book ' + b.minutes + ' minutes</span></a>';
     }).join("");
@@ -95,6 +95,10 @@
   // Enquiry form: native POST to FormSubmit when FORM_ENDPOINT is set, so _next can redirect back to the site.
   var form = document.getElementById("enquiry-form");
   if (form) {
+    var offerMap = { sprint: 1, sourcing: 2, operations: 3 };
+    var offerKey = (location.search.match(/[?&]offer=([a-z]+)/) || [])[1];
+    var interest = document.getElementById("interest");
+    if (interest && offerKey && offerMap[offerKey]) interest.selectedIndex = offerMap[offerKey];
     var status = form.querySelector(".form-status");
     var endpoint = C.FORM_ENDPOINT;
     if (endpoint) form.setAttribute("action", endpoint);
