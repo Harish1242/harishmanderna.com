@@ -2,7 +2,8 @@
   var C = window.SITE_CONFIG || {};
   var mq = function (q) { return window.matchMedia(q).matches; };
   var reduce = mq("(prefers-reduced-motion: reduce)");
-  document.documentElement.classList.add("js");
+  var root = document.documentElement;
+  root.classList.add("js");
 
   // Booking tiles (book.html)
   var tiles = document.getElementById("booking-tiles");
@@ -53,37 +54,39 @@
   var onScroll = function () { head.classList.toggle("scrolled", window.scrollY > 8); };
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  // Home hero video
-  var vid = document.querySelector(".hero-video");
-  if (vid) {
-    var saveData = navigator.connection && navigator.connection.saveData;
-    if (reduce || saveData || !mq("(min-width: 768px)")) { vid.remove(); }
-    else {
-      [["mp4", "video/mp4"], ["webm", "video/webm"]].forEach(function (t) {
-        var src = vid.getAttribute("data-" + t[0]);
-        if (!src) return;
-        var s = document.createElement("source"); s.src = src; s.type = t[1]; vid.appendChild(s);
-      });
-      vid.muted = true;
-      vid.addEventListener("playing", function () { vid.classList.add("on"); }, { once: true });
-      vid.load();
-      var visible = true;
-      var tryPlay = function () { if (visible && !document.hidden) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } else { vid.pause(); } };
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; tryPlay(); }).observe(vid.closest(".hero"));
-      document.addEventListener("visibilitychange", tryPlay);
-      tryPlay();
-    }
-  }
+  // Hero videos on home and inner pages
+  var saveData = navigator.connection && navigator.connection.saveData;
+  document.querySelectorAll(".hero-video").forEach(function (vid) {
+    if (reduce || saveData || !mq("(min-width: 768px)")) { vid.remove(); return; }
+    [["mp4", "video/mp4"], ["webm", "video/webm"]].forEach(function (t) {
+      var src = vid.getAttribute("data-" + t[0]);
+      if (!src) return;
+      var s = document.createElement("source"); s.src = src; s.type = t[1]; vid.appendChild(s);
+    });
+    vid.muted = true;
+    vid.addEventListener("playing", function () { vid.classList.add("on"); }, { once: true });
+    vid.load();
+    var visible = true;
+    var host = vid.closest(".hero, .phero") || vid;
+    var tryPlay = function () { if (visible && !document.hidden) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } else { vid.pause(); } };
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; tryPlay(); }).observe(host);
+    document.addEventListener("visibilitychange", tryPlay);
+    tryPlay();
+  });
 
   // Counters
-  var nums = document.querySelectorAll("[data-count]");
   function count(el) {
     var end = +el.getAttribute("data-count"), t0 = null;
     function step(ts) { if (!t0) t0 = ts; var p = Math.min((ts - t0) / 1200, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }
 
-  // Staggered reveal delays, 60ms per sibling, matching SAAR Holdings motion.
+  // SAAR Holdings motion: nav height, staggered reveals, scroll progress, hero parallax, card depth
+  function navH() { if (head) root.style.setProperty("--navh", Math.round(head.getBoundingClientRect().height) + "px"); }
+  navH(); window.addEventListener("resize", navH, { passive: true }); window.addEventListener("load", navH);
+
+  var heads = Array.prototype.slice.call(document.querySelectorAll("main .sec-head, main .split > div:first-child:not(.reveal)"));
+  heads.forEach(function (h) { if (!h.classList.contains("reveal")) h.classList.add("rv-head"); });
   document.querySelectorAll(".reveal").forEach(function (el) {
     var p = el.parentNode;
     var sibs = Array.prototype.filter.call(p.children, function (c) { return c.classList && c.classList.contains("reveal"); });
@@ -91,43 +94,54 @@
     if (i > 0) el.style.setProperty("--rv-d", Math.min(i, 8) * 60 + "ms");
   });
 
-  // Reveal
   var els = document.querySelectorAll(".reveal");
   if (reduce || !("IntersectionObserver" in window)) {
     els.forEach(function (el) { el.classList.add("in"); });
+    heads.forEach(function (h) { h.classList.add("in"); });
   } else {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); e.target.querySelectorAll("[data-count]").forEach(count); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -4% 0px" });
     els.forEach(function (el) { io.observe(el); });
+    var ho = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); ho.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: "0px 0px -4% 0px" });
+    heads.forEach(function (h) { ho.observe(h); });
     setTimeout(function () {
       var vh = window.innerHeight;
-      document.querySelectorAll(".reveal:not(.in)").forEach(function (el) {
+      document.querySelectorAll(".reveal:not(.in),.rv-head:not(.in)").forEach(function (el) {
         var r = el.getBoundingClientRect();
         if (r.top < vh && r.bottom > 0) el.classList.add("in");
       });
     }, 2500);
   }
+  window.addEventListener("beforeprint", function () { root.classList.add("rv-safe"); });
 
-  // Scroll progress on the header
   if (head) {
     var prog = document.createElement("span");
     prog.className = "scroll-prog";
     prog.setAttribute("aria-hidden", "true");
     head.appendChild(prog);
+    var media = document.querySelector(".hero .hero-media");
     var ticking = false;
-    var paintProg = function () {
+    function frame() {
       ticking = false;
-      var y = window.scrollY || document.documentElement.scrollTop || 0;
-      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var y = window.scrollY || root.scrollTop || 0;
+      var max = root.scrollHeight - window.innerHeight;
       prog.style.setProperty("--sp", max > 0 ? Math.min(1, Math.max(0, y / max)).toFixed(4) : 0);
-    };
-    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(paintProg); } }, { passive: true });
-    paintProg();
+      if (media && !reduce && window.innerWidth >= 1024) {
+        var h = media.parentNode.offsetHeight || window.innerHeight;
+        var off = Math.min(y, h) * 0.18;
+        media.style.transform = "translate3d(0," + off.toFixed(1) + "px,0) scale(" + (1 + Math.min(y, h) / h * 0.04).toFixed(4) + ")";
+      } else if (media) media.style.transform = "";
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req, { passive: true });
+    frame();
   }
 
-  // Pointer sheen and subtle lift on cards (desktop pointer only)
-  if (!reduce && mq("(hover: hover) and (pointer: fine)")) {
+  if (!reduce && mq("(hover: hover) and (pointer: fine)") && !document.body.classList.contains("page-doc")) {
     document.querySelectorAll(".card:not(.form), .tile, .ctr").forEach(function (c) {
       c.classList.add("sheen");
       var raf = 0, ev = null;
