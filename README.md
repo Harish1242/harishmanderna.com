@@ -21,7 +21,10 @@ Edit `css/styles.css` and `js/*.js` in `site/` directly. Never edit generated `.
 config.js is only loaded on book.html. Privacy and terms text in legal.html (via build.py) are placeholders.
 
 ## Video
-Home hero only: `assets/hero-clyde.mp4` (H.264 High, 30 fps CFR, ~1.5 Mbps capped at 2 Mbps, keyframe every 1 s, faststart, no audio) and `.webm` (VP9, same settings), 8 s 720p seamless loop, poster `hero-clyde-poster.jpg/.webp`, plain cream overlay (no filters). js/main.js attaches sources only at 768 px and wider without prefers-reduced-motion or Save-Data, and pauses when off-screen or the tab is hidden. Credits in CREDITS.md. Never deploy the 4K originals (kept in `../video-shortlist/`).
+Home hero only: `assets/hero-skyline.mp4` (H.264 High, 30 fps CFR, ~1.6 Mbps, keyframe every 1 s, faststart, no audio) and `.webm` (VP9, same settings), 8 s 720p loop, poster `hero-skyline-poster.jpg/.webp`. js/main.js attaches sources only at 768 px and wider without prefers-reduced-motion or Save-Data, and pauses when off-screen or the tab is hidden. Credits in CREDITS.md.
+
+## Theme
+Day/Night adaptation lives in `js/theme.js`. With no stored choice, the site uses night after 19:00 or when the system prefers dark, and day otherwise. The header toggle stores `light` or `dark` in `localStorage` (`hm_theme`).
 
 ## Local preview
     cd site && nohup python3 -m http.server 8080 --bind 127.0.0.1 &   # http://localhost:8080/

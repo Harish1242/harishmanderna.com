@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
     { minutes: 60, price: "£200", title: "Deep dive", desc: "Full working session on a live deal or plan. Maximum length.", url: "https://buy.stripe.com/fZu5kwgal8JK4Uj3dh7bW02" }
   ],
   // FormSubmit (free, no account). First submission sends an activation email to this address.
-  FORM_ENDPOINT: "https://formsubmit.co/manderna.1242@gmail.com",
+  FORM_ENDPOINT: "https://formsubmit.co/operations@harishmanderna.com",
   // mailto fallback if the endpoint is later cleared.
-  FALLBACK_EMAIL: "manderna.1242@gmail.com"
+  FALLBACK_EMAIL: "operations@harishmanderna.com"
 };
