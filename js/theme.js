@@ -40,7 +40,7 @@
       meta.setAttribute("name", "theme-color");
       document.head.appendChild(meta);
     }
-    meta.setAttribute("content", theme === "dark" ? "#0C0C10" : "#FFFFFF");
+    meta.setAttribute("content", theme === "dark" ? "#0B0B0E" : "#FAFAFC");
     document.querySelectorAll(".theme-btn").forEach(function (btn) {
       var next = theme === "dark" ? "day" : "night";
       btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");

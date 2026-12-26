@@ -60,7 +60,9 @@
     if (reduce || saveData || !mq("(min-width: 768px)")) { vid.remove(); }
     else {
       [["mp4", "video/mp4"], ["webm", "video/webm"]].forEach(function (t) {
-        var s = document.createElement("source"); s.src = vid.getAttribute("data-" + t[0]); s.type = t[1]; vid.appendChild(s);
+        var src = vid.getAttribute("data-" + t[0]);
+        if (!src) return;
+        var s = document.createElement("source"); s.src = src; s.type = t[1]; vid.appendChild(s);
       });
       vid.muted = true;
       vid.addEventListener("playing", function () { vid.classList.add("on"); }, { once: true });

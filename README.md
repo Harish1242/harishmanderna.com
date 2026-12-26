@@ -21,7 +21,7 @@ Edit `css/styles.css` and `js/*.js` in `site/` directly. Never edit generated `.
 config.js is only loaded on book.html. Privacy and terms text in legal.html (via build.py) are placeholders.
 
 ## Video
-Home hero only: `assets/hero-skyline.mp4` (H.264 High, 30 fps CFR, ~1.6 Mbps, keyframe every 1 s, faststart, no audio) and `.webm` (VP9, same settings), 8 s 720p loop, poster `hero-skyline-poster.jpg/.webp`. js/main.js attaches sources only at 768 px and wider without prefers-reduced-motion or Save-Data, and pauses when off-screen or the tab is hidden. Credits in CREDITS.md.
+Home hero only: `assets/video/harish-hero.mp4` (H.264 High, 30 fps, ~4 Mbps, faststart, no audio), 12.6 s 1280x720 loop of real Manchester drone footage, poster `assets/video/harish-hero-poster.jpg`. js/main.js attaches sources only at 768 px and wider without prefers-reduced-motion or Save-Data, and pauses when off-screen or the tab is hidden. Credits in CREDITS.md.
 
 ## Theme
 Day/Night adaptation lives in `js/theme.js`. With no stored choice, the site uses night after 19:00 or when the system prefers dark, and day otherwise. The header toggle stores `light` or `dark` in `localStorage` (`hm_theme`).
