@@ -60,7 +60,9 @@
     if (reduce || saveData || !mq("(min-width: 768px)")) { vid.remove(); }
     else {
       [["mp4", "video/mp4"], ["webm", "video/webm"]].forEach(function (t) {
-        var s = document.createElement("source"); s.src = vid.getAttribute("data-" + t[0]); s.type = t[1]; vid.appendChild(s);
+        var src = vid.getAttribute("data-" + t[0]);
+        if (!src) return;
+        var s = document.createElement("source"); s.src = src; s.type = t[1]; vid.appendChild(s);
       });
       vid.muted = true;
       vid.addEventListener("playing", function () { vid.classList.add("on"); }, { once: true });
@@ -81,6 +83,14 @@
     requestAnimationFrame(step);
   }
 
+  // Staggered reveal delays, 60ms per sibling, matching SAAR Holdings motion.
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    var p = el.parentNode;
+    var sibs = Array.prototype.filter.call(p.children, function (c) { return c.classList && c.classList.contains("reveal"); });
+    var i = sibs.indexOf(el);
+    if (i > 0) el.style.setProperty("--rv-d", Math.min(i, 8) * 60 + "ms");
+  });
+
   // Reveal
   var els = document.querySelectorAll(".reveal");
   if (reduce || !("IntersectionObserver" in window)) {
@@ -90,6 +100,57 @@
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); e.target.querySelectorAll("[data-count]").forEach(count); io.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
     els.forEach(function (el) { io.observe(el); });
+    setTimeout(function () {
+      var vh = window.innerHeight;
+      document.querySelectorAll(".reveal:not(.in)").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) el.classList.add("in");
+      });
+    }, 2500);
+  }
+
+  // Scroll progress on the header
+  if (head) {
+    var prog = document.createElement("span");
+    prog.className = "scroll-prog";
+    prog.setAttribute("aria-hidden", "true");
+    head.appendChild(prog);
+    var ticking = false;
+    var paintProg = function () {
+      ticking = false;
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.setProperty("--sp", max > 0 ? Math.min(1, Math.max(0, y / max)).toFixed(4) : 0);
+    };
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(paintProg); } }, { passive: true });
+    paintProg();
+  }
+
+  // Pointer sheen and subtle lift on cards (desktop pointer only)
+  if (!reduce && mq("(hover: hover) and (pointer: fine)")) {
+    document.querySelectorAll(".card:not(.form), .tile, .ctr").forEach(function (c) {
+      c.classList.add("sheen");
+      var raf = 0, ev = null;
+      c.addEventListener("pointerenter", function () { c.classList.add("sheen-on", "tilting"); });
+      c.addEventListener("pointermove", function (e) {
+        ev = e;
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          var r = c.getBoundingClientRect();
+          var px = (ev.clientX - r.left) / r.width, py = (ev.clientY - r.top) / r.height;
+          c.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+          c.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+          var ry = ((px - .5) * 6).toFixed(2), rx = ((.5 - py) * 6).toFixed(2);
+          c.style.transform = "perspective(1000px) rotateX(" + Math.max(-3, Math.min(3, rx)) + "deg) rotateY(" + Math.max(-3, Math.min(3, ry)) + "deg) translateY(-4px)";
+        });
+      });
+      c.addEventListener("pointerleave", function () {
+        c.classList.remove("sheen-on");
+        c.style.transform = "";
+        setTimeout(function () { c.classList.remove("tilting"); }, 300);
+      });
+    });
   }
 
   // Enquiry form: native POST to FormSubmit when FORM_ENDPOINT is set, so _next can redirect back to the site.
