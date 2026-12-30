@@ -38,13 +38,33 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  window.addEventListener("resize", function () { if (!mq("(max-width: 1240px)") && nav.classList.contains("open")) { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); document.body.style.overflow = ""; } });
+  window.addEventListener("resize", function () { if (!mq("(max-width: 1080px)") && nav.classList.contains("open")) { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); document.body.style.overflow = ""; } });
 
-  // Services dropdown
+  // Services dropdown: pin the panel under the Services control, including sticky/scrolled headers
+  function placeDropdown(d) {
+    if (mq("(max-width: 1080px)")) return;
+    var panel = d.querySelector(".dd-panel");
+    var anchor = d.getBoundingClientRect();
+    var width = Math.min(560, window.innerWidth - 32);
+    var left = Math.min(Math.max(16, anchor.right - width), window.innerWidth - width - 16);
+    panel.style.setProperty("--dd-top", Math.round(anchor.bottom + 10) + "px");
+    panel.style.setProperty("--dd-left", Math.round(left) + "px");
+    d.style.setProperty("--dd-top", Math.round(anchor.bottom + 10) + "px");
+    d.style.setProperty("--dd-left", Math.round(left) + "px");
+  }
+  function placeOpenDropdowns() {
+    document.querySelectorAll(".dd").forEach(function (d) {
+      if (d.classList.contains("open") || d.matches(":hover")) placeDropdown(d);
+    });
+  }
   document.querySelectorAll(".dd").forEach(function (d) {
     var b = d.querySelector(".dd-btn");
-    b.addEventListener("click", function (e) { e.stopPropagation(); var o = !d.classList.contains("open"); d.classList.toggle("open", o); b.setAttribute("aria-expanded", String(o)); });
+    b.addEventListener("click", function (e) { e.stopPropagation(); var o = !d.classList.contains("open"); d.classList.toggle("open", o); b.setAttribute("aria-expanded", String(o)); if (o) placeDropdown(d); });
+    d.addEventListener("mouseenter", function () { placeDropdown(d); });
+    d.addEventListener("focusin", function () { placeDropdown(d); });
   });
+  window.addEventListener("scroll", placeOpenDropdowns, { passive: true });
+  window.addEventListener("resize", placeOpenDropdowns);
   document.addEventListener("click", function (e) {
     document.querySelectorAll(".dd.open").forEach(function (d) { if (!d.contains(e.target)) { d.classList.remove("open"); d.querySelector(".dd-btn").setAttribute("aria-expanded", "false"); } });
   });
