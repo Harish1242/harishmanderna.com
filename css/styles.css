@@ -751,3 +751,162 @@ body.page-doc main>section,body.page-doc footer.foot{min-height:0!important;disp
   .hero-media{transform:none!important}
   .hero-video{display:none}
 }
+
+/* ===== Visual redesign 30 Dec 2026 =====
+   Match SAAR Holdings framing: full-bleed heroes, tight section rhythm,
+   equal cards, clean footer. Content sections size to their content.
+   Full-viewport min-height is kept for the hero only, so short sections
+   do not leave empty bands. Gold and Cormorant stay as this site's accent. */
+
+html{scroll-snap-type:none!important;scroll-padding-top:88px}
+main>section,footer.foot{scroll-snap-align:none!important;scroll-margin-top:88px}
+main>section.sec,main>section.sec-sm,main>section.phero:not(.has-video){
+  min-height:0!important;
+  display:block!important;
+  justify-content:flex-start!important
+}
+
+.sec{padding:clamp(56px,7vw,88px) 0}
+.sec-sm{padding:clamp(28px,4vw,48px) 0}
+.sec-head{margin-bottom:clamp(22px,3.5vw,36px)}
+.counters-sec{padding:28px 0 8px;background:var(--bg)}
+.counters{margin-top:0}
+
+/* Full-bleed cinematic heroes, photo fills the frame */
+.hero,.phero.has-video{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  min-height:calc(100svh - var(--navh,76px))!important;
+  display:flex!important;
+  flex-direction:column;
+  justify-content:center!important;
+  padding:clamp(48px,8vh,88px) 0 clamp(40px,6vh,72px)!important;
+  border-bottom:0
+}
+.hero>.wrap,.phero.has-video>.wrap{width:100%;position:relative;z-index:1}
+.hero-media{position:absolute;inset:0;z-index:0;overflow:hidden;background:#1a1c22;pointer-events:none}
+.hero-media picture,.hero-media picture img,.hero-poster,.hero-video,.hero-media img,.hero-media video{
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:66% center
+}
+.hero-veil{display:none}
+.hero-media::after{
+  display:block!important;
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(250,250,252,.96) 0%,rgba(250,250,252,.88) 38%,rgba(250,250,252,.42) 68%,rgba(250,250,252,.12) 100%)
+}
+.hero-media::before{
+  display:block!important;
+  content:"";position:absolute;left:0;right:0;bottom:0;height:110px;z-index:2;pointer-events:none;
+  background:linear-gradient(0deg,var(--bg),transparent)
+}
+.hero h1,.hero .lede,.hero .eyebrow,.phero.has-video h1,.phero.has-video .lede,.phero.has-video .eyebrow,.phero.has-video .crumbs{
+  text-shadow:0 1px 16px rgba(250,250,252,.9)
+}
+.hero-veil::after{display:none}
+.phero.has-video .hero-media{z-index:0}
+.phero.has-video .wrap,.hero .wrap{position:relative;z-index:1}
+@media (prefers-color-scheme:dark){
+  .hero-media::after{background:linear-gradient(90deg,rgba(11,11,14,.92) 0%,rgba(11,11,14,.78) 42%,rgba(11,11,14,.32) 76%,rgba(11,11,14,.14) 100%),linear-gradient(180deg,rgba(11,11,14,.28) 0%,transparent 30%)}
+}
+@media (max-width:760px){
+  .hero,.phero.has-video{min-height:0!important;padding:40px 0 36px!important;justify-content:flex-start!important}
+  .hero-media::after{background:linear-gradient(180deg,rgba(250,250,252,.90) 0%,rgba(250,250,252,.78) 58%,rgba(250,250,252,.62) 100%)}
+  .hero-media::before{height:64px}
+}
+@media (prefers-color-scheme:dark) and (max-width:760px){
+  .hero-media::after{background:linear-gradient(180deg,rgba(11,11,14,.88) 0%,rgba(11,11,14,.78) 58%,rgba(11,11,14,.84) 100%)}
+}
+
+/* Restore service card copy and photo height that laptop framing had clipped */
+.sector-photo,.offer-photo{aspect-ratio:16/9!important;height:auto!important}
+.sector-body,.offer-body{margin-top:-28px;padding:0 20px 22px;gap:10px}
+.sector h3,.offer h3{font-size:1.2rem;line-height:1.2}
+.sector p,.offer p,.sector .mini{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;font-size:.95rem;line-height:1.5}
+.sector .mini{display:grid!important;gap:5px;font-size:.88rem}
+.home .grid.g3:has(.sector),#offers .grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important}
+#partner-on-the-ground-scotland .sec-head .muted,#partner-on-the-ground-scotland .geo,#case-studies .sec-head .muted,#fast-offers .fc-ground,.card.svc .svc-for{display:revert!important}
+#partner-on-the-ground-scotland .card.svc p,#digital-trade-blockchain .card.svc p,.card.case dd,#digital-trade-blockchain .muted.reveal{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+.card.svc,.card.case,.steps .card{padding:28px}
+.teaser .photo{aspect-ratio:16/10!important;height:auto!important}
+
+/* Equal pair: case study and About Harish */
+.pair{align-items:stretch}
+.pair>.card{height:100%;min-height:100%}
+.teaser{display:flex;flex-direction:column;padding:0;overflow:hidden;gap:0}
+.teaser>.photo,.teaser .photo{width:100%;border-radius:0;box-shadow:none;flex:none;padding:0;display:block;position:relative;overflow:hidden}
+.teaser .photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
+.pair>.teaser:not(.about-teaser)>.photo{flex:1 1 0%!important;aspect-ratio:auto!important;min-height:280px;height:auto!important}
+.teaser .body{flex:1;display:flex;flex-direction:column;gap:10px;padding:22px 24px 24px}
+.teaser .body .card-more{margin-top:auto}
+.about-teaser{flex-direction:row;align-items:stretch}
+.about-teaser picture{position:relative;flex:0 0 42%;width:42%;max-width:280px;align-self:stretch;min-height:100%;aspect-ratio:auto;overflow:hidden;background:var(--tint2)}
+.about-teaser picture source,.about-teaser img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 18%}
+.about-teaser>div{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:28px 26px}
+.about-teaser .card-more{margin-top:auto}
+
+.about{align-items:start}
+.about-photo{align-self:start}
+.about-photo img{width:100%;height:auto;aspect-ratio:600/829;object-fit:cover;object-position:center top}
+
+/* SAAR-style light CTA band, gold accent */
+.band{
+  display:flex;align-items:center;gap:28px;
+  padding:clamp(26px,4vw,44px) clamp(24px,4vw,40px);
+  border-radius:calc(var(--r) + 6px);
+  background:linear-gradient(120deg,#F6F0E2,var(--white) 72%);
+  border:1px solid var(--gl);
+  box-shadow:var(--sh);
+  color:var(--ink)
+}
+.band>.ic{background:#F8F1E0;color:var(--goldt);border:1px solid var(--gl)}
+.band h2{color:var(--ink)}
+.band p{color:var(--mut)}
+.band .btn{background:var(--gold);color:var(--onacc);border-color:var(--gold)}
+@media (prefers-color-scheme:dark){
+  .band{background:linear-gradient(120deg,rgba(212,175,55,.12),var(--white) 72%);color:var(--ink)}
+  .band h2{color:var(--ink)}
+  .band>.ic{background:rgba(212,175,55,.16);color:var(--gold-bright)}
+}
+
+/* Footer: SAAR column rhythm, no repeated company links */
+.foot{background:var(--tint);padding:56px 0 28px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.35fr .95fr 1.05fr 1.15fr;gap:36px 28px;align-items:start}
+.foot-grid nav{display:grid;gap:9px;align-content:start}
+.foot-grid nav a{font-size:.92rem;line-height:1.4;overflow-wrap:anywhere}
+.foot-h{margin-bottom:12px}
+.disclaimer{margin:40px 0 16px;padding-top:20px;border-top:1px solid var(--line);max-width:none;width:100%}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+
+/* Dropdown stays attached under Services */
+@media (min-width:1081px){
+  .dd{position:relative}
+  .dd-panel,.dd.open .dd-panel,.dd:hover .dd-panel{
+    position:absolute!important;
+    top:calc(100% + 10px)!important;
+    right:auto;
+    left:var(--dd-left,0px);
+    transform:none!important
+  }
+  .dd-btn{min-width:36px;min-height:36px}
+}
+@media (max-width:1080px){
+  .dd-btn{min-width:44px;min-height:44px}
+  .dd.open .dd-panel{display:grid}
+}
+
+@media (max-width:1080px){
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .home .grid.g3:has(.sector),#offers .grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (max-width:700px){
+  .home .grid.g3:has(.sector),#offers .grid.g3,.g2,.g3{grid-template-columns:1fr!important}
+  .about-teaser{flex-direction:column}
+  .about-teaser picture{flex:none;width:100%;max-width:none;min-height:0;aspect-ratio:4/5}
+  .counters{grid-template-columns:1fr 1fr}
+  .band{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:560px){
+  .foot-grid{grid-template-columns:1fr}
+  .counters{grid-template-columns:1fr 1fr}
+}
