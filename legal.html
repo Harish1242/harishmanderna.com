@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://os.saarholdings.co.uk; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://os.saarholdings.co.uk https://stats.g.doubleclick.net; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
 <title>Privacy, Terms and Disclaimer | Harish Manderna</title>
 <meta name="description" content="Privacy notice, terms and disclaimer for Harish Manderna, Glasgow acquisition advisor. Commercial consulting only. Not a solicitor.">
 <link rel="canonical" href="https://harishmanderna.com/legal.html">
@@ -15,7 +16,7 @@
 <meta property="og:title" content="Privacy, Terms and Disclaimer | Harish Manderna">
 <meta property="og:description" content="Privacy notice, terms and disclaimer for Harish Manderna, Glasgow acquisition advisor. Commercial consulting only. Not a solicitor.">
 <meta property="og:url" content="https://harishmanderna.com/legal.html">
-<meta property="og:image" content="https://harishmanderna.com/assets/img/hm-logo.jpg">
+<meta property="og:image" content="https://harishmanderna.com/assets/og-image.jpg">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image:width" content="1200">
@@ -23,13 +24,14 @@
 <meta property="og:image:alt" content="Harish Manderna">
 <meta name="twitter:title" content="Privacy, Terms and Disclaimer | Harish Manderna">
 <meta name="twitter:description" content="Privacy notice, terms and disclaimer for Harish Manderna, Glasgow acquisition advisor. Commercial consulting only. Not a solicitor.">
-<meta name="twitter:image" content="https://harishmanderna.com/assets/img/hm-logo.jpg">
+<meta name="twitter:image" content="https://harishmanderna.com/assets/og-image.jpg">
 <meta name="twitter:site" content="@harishmanderna">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/hm-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/video/hero-legal-poster.webp" type="image/webp">
 <link rel="stylesheet" href="/css/styles.css">
 <script src="js/consent.js" defer></script>
 </head>
@@ -51,7 +53,7 @@
 <main id="main">
 <section class="phero has-video">
   <div class="hero-media" aria-hidden="true">
-    <img class="hero-poster" src="/assets/video/hero-legal-poster.jpg" alt="" width="1280" height="720" fetchpriority="high">
+    <picture><source type="image/webp" srcset="/assets/video/hero-legal-poster.webp"><img class="hero-poster" src="/assets/video/hero-legal-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"></picture>
     <video class="hero-video" muted autoplay loop playsinline preload="metadata" poster="/assets/video/hero-legal-poster.jpg" data-mp4="/assets/video/hero-legal.mp4"></video>
     <div class="hero-veil"></div>
   </div>
@@ -63,9 +65,10 @@
 <p><strong>What I collect.</strong> If you send an enquiry through the form, I receive your name, email address, where you are based, what you are interested in, the deal size you pick, and your message. If you email me or we work together, I also keep what you send me and my own notes on the work. If you pay by card, the payment is handled by Stripe and I never see your card number.</p>
 <p><strong>Why, and on what basis.</strong> I use this information to reply to you, to prepare and deliver work you ask for, to keep proper business and tax records, and to follow up on my own replies. The legal bases are your request to take steps towards a contract, performing a contract, my legal obligations, and my legitimate interest in running a consultancy. If I write to someone at a business about work that may be relevant to them, I use their published business contact details and rely on legitimate interests. They can reply &ldquo;no&rdquo; at any time and I will not contact them again.</p>
 <p><strong>Who handles it.</strong> The enquiry form is delivered to my inbox by FormSubmit, a third-party form service. My email is hosted by Google (Gmail). Site analytics use Google Analytics 4, but only if you accept the cookie banner (see below). These providers act for me and may process data outside the UK under their own safeguards. I do not sell your information or share it for marketing.</p>
+<p>Every page also loads a cookieless SAAR OS visitor analytics beacon (os.saarholdings.co.uk/api/analytics/beacon.js). It records page views, time on page, and form starts and abandons, sets no cookies, and the data is held on SAAR Holdings Ltd's server.</p>
 <p><strong>How long I keep it.</strong> Enquiries that do not lead to work are kept for up to 24 months, then deleted. Records of work and payments are kept for up to 6 years for accounting and tax purposes. Deal documents you send me are used only for your engagement and are deleted on request once the work and any follow-up questions are finished, apart from my own record of what I delivered.</p>
 <p><strong>Your rights.</strong> You can ask to see the information I hold about you, to correct it, to have it deleted, to restrict or object to its use, or to receive a copy. Email me and I will respond within one month. If you are unhappy with how I handle your information, you can complain to the Information Commissioner&rsquo;s Office at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
-<h2 id="cookies">Cookies and analytics</h2><p>This site uses Google Analytics cookies only if you click Accept on the cookie banner. They help me understand how visitors use the site and do not identify you by name. If you click Decline, no analytics cookies are set. Your choice is stored in your browser; to change it, clear this site's data in your browser and reload the page. Enquiry form messages are delivered to my inbox through FormSubmit.</p>
+<h2 id="cookies">Cookies and analytics</h2><p>This site uses Google Analytics cookies only if you click Accept on the cookie banner. They help me understand how visitors use the site and do not identify you by name. If you click Decline, no analytics cookies are set. Your choice is stored in your browser; to change it, clear this site's data in your browser and reload the page. Enquiry form messages are delivered to my inbox through FormSubmit. The SAAR OS visitor analytics beacon runs on every page without cookies, records page views, time on page, and form starts and abandons, and stores that data on SAAR Holdings Ltd's server.</p>
 <h2 id="terms">Terms</h2>
 <p>These terms apply to work I do for you as Harish Manderna, a sole trader based in Glasgow. A written scope or booking confirmation agreed with you before work starts forms part of the agreement, and if it differs from these terms, the written scope applies.</p>
 <p><strong>What I do, and what I do not.</strong> I provide commercial, financial and contract consulting. I am not a solicitor and I do not give legal advice. I do not give regulated financial or investment advice, and I do not arrange or broker loans. My deal screening and due diligence work is not a valuation, an audit or a substitute for professional advice from your solicitor or accountant. You should take independent legal and tax advice before entering any transaction, and my work is no substitute for it.</p>
