@@ -46,11 +46,10 @@
     var panel = d.querySelector(".dd-panel");
     var anchor = d.getBoundingClientRect();
     var width = Math.min(560, window.innerWidth - 32);
-    var left = Math.min(Math.max(16, anchor.right - width), window.innerWidth - width - 16);
-    panel.style.setProperty("--dd-top", Math.round(anchor.bottom + 10) + "px");
-    panel.style.setProperty("--dd-left", Math.round(left) + "px");
-    d.style.setProperty("--dd-top", Math.round(anchor.bottom + 10) + "px");
-    d.style.setProperty("--dd-left", Math.round(left) + "px");
+    var absLeft = Math.min(Math.max(16, anchor.right - width), window.innerWidth - width - 16);
+    panel.style.width = width + "px";
+    panel.style.setProperty("--dd-left", Math.round(absLeft - anchor.left) + "px");
+    d.style.setProperty("--dd-left", Math.round(absLeft - anchor.left) + "px");
   }
   function placeOpenDropdowns() {
     document.querySelectorAll(".dd").forEach(function (d) {
