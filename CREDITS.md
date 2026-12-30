@@ -2,7 +2,7 @@
 - Home hero video: "Aerial View of Manchester Cityscape" by David Pickup on Pexels,
   https://www.pexels.com/video/aerial-view-of-manchester-cityscape-31061219/
   Real drone footage of Manchester, UK. Pexels License, https://www.pexels.com/license/
-  Encoded as a silent 1280x720 H.264 loop (`assets/video/harish-hero.mp4`) with poster `assets/video/harish-hero-poster.jpg`.
+  Encoded as a silent 1280x720 H.264 loop (`assets/video/harish-hero.mp4`) with poster `assets/video/harish-hero-poster.webp` and JPEG fallback `assets/video/harish-hero-poster.jpg`.
 - Services hero video: "Business People Having a Meeting" by Yan Krukau on Pexels,
   https://www.pexels.com/video/business-people-having-a-meeting-7691553/
   Real filmed meeting footage. Pexels License. Loop: `assets/video/hero-services.mp4`.
