@@ -919,3 +919,63 @@ main>section.sec,main>section.sec-sm,main>section.phero:not(.has-video){
   .foot-grid{grid-template-columns:1fr}
   .counters{grid-template-columns:1fr 1fr}
 }
+
+/* Header alignment and SAAR header/button metrics. Gold stays this site's accent. */
+.nav{
+  background:transparent;
+  border-bottom:1px solid transparent;
+  transition:box-shadow .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease)
+}
+.nav::before{
+  background:rgba(250,250,252,.72);
+  -webkit-backdrop-filter:blur(18px) saturate(180%);
+  backdrop-filter:blur(18px) saturate(180%)
+}
+.nav.scrolled{
+  border-bottom-color:var(--hair);
+  box-shadow:0 8px 24px -18px rgba(17,17,20,.35)
+}
+.nav-in{justify-content:space-between;gap:24px;height:76px}
+.nav-in #menu{margin-left:0}
+.nav-tools{margin-left:0}
+#menu{gap:16px}
+#menu .btn.btn-sm{
+  min-height:40px;
+  padding:8px 18px;
+  border-radius:999px;
+  font:600 .88rem var(--sans)
+}
+.btn{font:600 .96rem var(--sans);border-radius:999px}
+.btn:hover{transform:translateY(-2px)}
+@media (prefers-color-scheme:dark){
+  .nav::before{background:rgba(11,11,14,.68)}
+  .nav.scrolled{box-shadow:0 10px 30px -20px rgba(0,0,0,.8)}
+}
+@media (min-width:1081px){
+  .nav-tools{display:none}
+  .nav-in #menu{margin-left:auto}
+}
+@media (max-width:1080px){
+  .nav-in #menu{margin-left:0}
+  .nav-tools{margin-left:auto;display:flex}
+  #menu>a:not(.btn),
+  #menu>.dd{
+    min-height:52px;
+    padding:0;
+    display:flex;
+    align-items:center;
+    border-bottom:1px solid var(--line);
+    font-size:1.05rem
+  }
+  #menu>.dd{justify-content:space-between;flex-wrap:wrap}
+  .dd-link{display:flex;align-items:center;min-height:52px;flex:1;font-size:1.05rem}
+  .dd-btn{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;align-self:center}
+  #menu .btn{
+    width:100%;
+    margin-top:16px;
+    min-height:48px;
+    padding:12px 24px;
+    font:600 .96rem var(--sans);
+    border-radius:999px
+  }
+}
